@@ -36,8 +36,12 @@ const serveWindowsExternalPlugin = () => {
   }
 }
 
+const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';
+const isVercel = process.env.VERCEL === '1';
+const basePath = isGitHubActions && !isVercel ? '/ARBAZ-Creative-/' : '/';
+
 export default defineConfig({
-  base: '/ARBAZ-Creative-/',
+  base: basePath,
   plugins: [react(), serveWindowsExternalPlugin()],
   server: {
     fs: {
