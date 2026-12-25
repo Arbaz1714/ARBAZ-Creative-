@@ -1,133 +1,106 @@
+@import "tailwindcss";
+
 :root {
-  --bg-color: #0d0d0d;
-  --bg-panel: #141414;
-  --accent: #d4af37; /* Champagne/Warm Gold */
-  --accent-dim: rgba(212, 175, 55, 0.2);
-  --text-primary: #f5f2eb; /* Cream */
-  --text-secondary: #8c8c8c;
-  --border: rgba(212, 175, 55, 0.15); /* Elegant thin gold borders */
-  --border-light: rgba(255, 255, 255, 0.08);
-  
-  --font-hero: 'Oswald', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  --font-sans: 'Inter', sans-serif;
+  --navy-deep: #060e1f;
+  --navy-base: #0a1730;
+  --navy-surface: #0f2040;
+  --navy-elevated: #142a52;
+  --navy-brand: #0d1e3a;
+  --gold: #c6a14a;
+  --gold-bright: #dfbe6c;
+  --gold-soft: rgba(198, 161, 74, 0.28);
+  --white-pure: #ffffff;
+  --white-soft: #e6ebf4;
+  --white-muted: #9aa7bd;
+  --hairline: rgba(255, 255, 255, 0.12);
+
+  --font-condensed: 'Antonio', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--navy-deep);
+    color: var(--white-pure);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--navy-deep);
+    color: var(--white-pure);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--navy-deep);
+  }
 }
 
-body {
-  margin: 0;
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.font-condensed {
+  font-family: var(--font-condensed);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-::selection {
-  background-color: var(--accent);
-  color: var(--bg-color);
-}
-
-h1, h2, h3, h4, h5, h6 {
+.font-serif-brand {
   font-family: var(--font-serif);
-  font-weight: 400;
-  margin: 0;
 }
 
-/* Base Editorial Utilities */
-.editorial-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 4vw;
+.container-editorial {
   width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-.border-box {
-  border: 1px solid var(--border-light);
-  background: var(--bg-panel);
-  padding: 3vw;
-  position: relative;
+/* Official logo white badge preserving 100% original colors & proportions */
+.logo-plaque {
+  background-color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
 }
 
-.gold-text {
-  color: var(--accent);
+/* Smooth horizontal ticker using only verified data */
+@keyframes stats-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.section-title {
-  font-family: var(--font-hero);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+.stats-marquee-track {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  width: max-content;
+  animation: stats-marquee 34s linear infinite;
 }
 
-.section-title::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent);
+.stats-marquee-track:hover {
+  animation-play-state: paused;
 }
 
-.section-title::after {
-  content: '';
-  flex-grow: 1;
-  height: 1px;
-  background: var(--border-light);
+@media (prefers-reduced-motion: reduce) {
+  .stats-marquee-track {
+    animation: none;
+  }
 }
 
-/* Elegant Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
-  font-family: var(--font-hero);
-  font-size: 0.9rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.btn:hover {
-  background: var(--accent);
-  color: var(--bg-color);
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--bg-color);
-}
-
-.btn-primary:hover {
-  background: transparent;
-  color: var(--accent);
-}
-
-/* Custom Scrollbar */
+/* Minimal scrollbar matching navy + gold */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: var(--bg-color);
+  background: #060e1f;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 0px;
+  background: #233b66;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c6a14a;
 }
