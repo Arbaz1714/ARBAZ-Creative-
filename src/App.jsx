@@ -8,6 +8,8 @@ import StatsStrip from './components/StatsStrip';
 import Leadership from './components/Leadership';
 import CreatorNetwork from './components/CreatorNetwork';
 import CampaignShowcase from './components/CampaignShowcase';
+import ReelsScreenshotShowcase from './components/ReelsScreenshotShowcase';
+import EditorsSpotlight from './components/EditorsSpotlight';
 import Services from './components/Services';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -136,6 +138,8 @@ function App() {
         <Leadership />
         <CreatorNetwork />
         <CampaignShowcase />
+        <ReelsScreenshotShowcase />
+        <EditorsSpotlight />
         <Services />
         <Contact />
       </main>
